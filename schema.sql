@@ -31,8 +31,3 @@ ADD CONSTRAINT fk_courses_categories
 FOREIGN KEY (categories_id) REFERENCES categories(id)
 ON DELETE RESTRICT
 ON UPDATE CASCADE;
-
-
-
-
-
