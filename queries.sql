@@ -148,3 +148,56 @@ SELECT SUM(nbr_inscrits) FROM courses;
 -- +-------------------+
 -- |              2972 |
 -- +-------------------+
+
+SELECT SUM(prix * nbr_inscrits)  AS total_des_inscrits FROM courses;
+
+-- +--------------------+
+-- | total_des_inscrits |
+-- +--------------------+
+-- |          532300.00 |
+-- +--------------------+
+
+SELECT DISTINCT niveau, COU NT(titre) AS number_of_courses
+FROM courses
+GROUP BY niveau;
+
+-- +---------------+-------------------+
+-- | niveau        | number_of_courses |
+-- +---------------+-------------------+
+-- | debutant      |                10 |
+-- | intermediaire |                 7 |
+-- | avance        |                 7 |
+-- +---------------+-------------------+
+
+SELECT formateur, SUM(nbr_inscrits) AS number_inscrits
+FROM courses
+GROUP by formateur
+ORDER by number_inscrits DESC;
+-- +----------------------+-----------------+
+-- | formateur            | number_inscrits |
+-- +----------------------+-----------------+
+-- | Salma Idrissi        |             510 |
+-- | Omar Naji            |             505 |
+-- | Achraf Chaoub        |             472 |
+-- | Youssef Alaoui       |             320 |
+-- | Nadia Benali         |             310 |
+-- | Sara Amrani          |             280 |
+-- | Mehdi Karim          |             240 |
+-- | Imane Rami           |             195 |
+-- | abdeljalil ouddouche |             140 |
+-- +----------------------+-----------------+
+
+SELECT formateur , COUNT(*)
+FROM courses
+GROUP BY formateur
+HAVING COUNT(*) >= 3;
+-- +---------------+----------+
+-- | formateur     | COUNT(*) |
+-- +---------------+----------+
+-- | Achraf Chaoub |        3 |
+-- | Mehdi Karim   |        3 |
+-- | Salma Idrissi |        4 |
+-- | Omar Naji     |        3 |
+-- | Nadia Benali  |        3 |
+-- | Imane Rami    |        3 |
+-- +---------------+----------+
